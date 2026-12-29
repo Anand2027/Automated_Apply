@@ -2,12 +2,11 @@ name: Naukri Complete Lifecycle
 
 on:
   schedule:
-    # रोज़ सुबह 10:00 AM IST (04:30 UTC)
+    # रोज़ सुबह 10:00 AM IST (04:30 UTC) — अकाउंट सेफ़ रखने के लिए दिन में 1 बार
     - cron: '30 4 * * *'
-    # रोज़ दोपहर 1:30 PM IST (08:00 UTC)
-    - cron: '0 8 * * *'
-    # रोज़ शाम 6:00 PM IST (12:30 UTC)
-    - cron: '30 12 * * *'
+    # अगर बाद में बढ़ाना हो तो नीचे की लाइन uncomment कर सकते हैं:
+    # - cron: '0 8 * * *'    # 1:30 PM IST
+    # - cron: '30 12 * * *'  # 6:00 PM IST
   workflow_dispatch:
 
 jobs:
@@ -29,15 +28,24 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Restore stored session from GitHub Secret
+        env:
+          STORAGE_STATE: ${{ secrets.STORAGE_STATE }}
+        run: |
+          if [ -z "$STORAGE_STATE" ]; then
+            echo "::error::STORAGE_STATE secret is missing. Run 'npm run save-session' locally and save storage_state.json content in GitHub Secrets."
+            exit 1
+          fi
+          printf '%s' "$STORAGE_STATE" > storage_state.json
+
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Run complete lifecycle test
+      - name: Run complete lifecycle test (using stored session)
         env:
+          USE_STORAGE_STATE: 'true'
           HEADLESS: 'true'
           SLOW_MO: '0'
-          NAUKRI_EMAIL: ${{ secrets.NAUKRI_EMAIL }}
-          NAUKRI_PASSWORD: ${{ secrets.NAUKRI_PASSWORD }}
           PROFILE_NAME: ${{ secrets.PROFILE_NAME }}
           DOB_TEMP: '02 / 02 / 2008'
           DOB_ACTUAL: '02 / 02 / 2004'

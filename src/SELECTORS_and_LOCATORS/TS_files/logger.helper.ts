@@ -1,6 +1,10 @@
 type LogLevel = 'INFO' | 'WARN' | 'ERROR';
 
+const isVerbose = process.env.VERBOSE_LOGS === 'true';
+
 function write(level: LogLevel, message: string, meta?: unknown): void {
+  if (level === 'INFO' && !isVerbose) return;
+
   const timestamp = new Date().toISOString();
   const prefix = `[${timestamp}] [${level}]`;
 

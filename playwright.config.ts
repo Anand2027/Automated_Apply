@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 import * as fs from 'node:fs';
 
 const storageStatePath = process.env.STORAGE_STATE_PATH ?? 'storage_state.json';
-const useStorageState = process.env.USE_STORAGE_STATE === 'true';
+const useStorageState = process.env.USE_STORAGE_STATE !== 'false';
 const hasSession =
   useStorageState && fs.existsSync(storageStatePath) && fs.statSync(storageStatePath).size > 2;
 const slowMo = Number.parseInt(process.env.SLOW_MO ?? '2000', 10) || 0;
