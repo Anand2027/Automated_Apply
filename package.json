@@ -1,0 +1,22 @@
+{
+  "name": "naukri-playwright-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Structured TypeScript + Playwright starter for authenticated Naukri job search automation",
+  "scripts": {
+    "save-session": "tsx src/auth/session.ts --save",
+    "check-session": "tsx src/auth/session.ts --check",
+    "search": "tsx src/index.ts",
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

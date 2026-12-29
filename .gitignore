@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+storage_state.json
+naukri_profile/
+output/
+playwright-report/
+test-results/
+*.log
